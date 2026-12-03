@@ -209,7 +209,7 @@ export const useCartStore = create<CartState>()(
       },
     }),
     {
-      name: "hzel-brown-cart", // Unique name for sessionStorage key
+      name: "legacy-bakery-cart",
       storage: {
         getItem: (name) => {
           const str = sessionStorage.getItem(name);
