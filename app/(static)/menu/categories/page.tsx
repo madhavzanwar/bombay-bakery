@@ -1,42 +1,9 @@
-import { sanityFetch } from "@/sanity/lib/sanity-fetch";
-import { ALL_CATEGORIES_QUERY } from "@/sanity/queries/menu";
-import type { ALL_CATEGORIES_QUERYResult } from "@/types/cms";
-import { MotionSection } from "@/components/ui/motion-section";
-import { CategoryCardsGrid } from "@/components/common/category-cards-grid";
 import type { Metadata } from "next";
-import { createCollectionTag } from "@/sanity/lib/cache-tags";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { categories } from "@/data/menu";
+import { ProductArt } from "@/components/bakery/product-art";
 
-export const metadata: Metadata = {
-  title: "What We Bake",
-  description:
-    "Explore our carefully curated menu categories, each featuring handcrafted desserts and treats made with the finest ingredients.",
-};
+export const metadata: Metadata = { title: "Menu categories" };
+export default function CategoriesPage() { return <main className="section-pad container"><div className="max-w-2xl"><p className="eyebrow">Browse by craving</p><h1 className="mt-4 display-title">Menu categories</h1></div><div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{categories.map((category) => <Link key={category.slug} href={`/menu/${category.slug}`} className="paper-card group overflow-hidden"><ProductArt name={category.name} category={`${category.items.length} items`} /><div className="p-6"><h2 className="font-serif text-2xl font-bold group-hover:text-primary">{category.name}</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">{category.description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-black text-primary">View category <ArrowRight className="size-4" /></span></div></Link>)}</div></main>; }
 
-export default async function CategoriesPage() {
-  const categories = await sanityFetch<ALL_CATEGORIES_QUERYResult>({
-    query: ALL_CATEGORIES_QUERY,
-    tags: [createCollectionTag("menuCategory")],
-  });
-
-  return (
-    <main className="py-16 lg:pt-40">
-      <div className="container">
-        <div className="mx-auto max-w-2xl lg:max-w-7xl">
-          {/* Header Section */}
-          <MotionSection className="border-b border-border pb-10 mb-10">
-            <h1 className="text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
-              What We Bake
-            </h1>
-            <p className="mt-8 text-pretty text-lg font-medium text-muted-foreground sm:max-w-md sm:text-xl/8 lg:max-w-none">
-              Explore our carefully curated menu categories, each featuring
-              handcrafted desserts and treats made with the finest ingredients.
-            </p>
-          </MotionSection>
-
-          {/* Categories Grid */}
-          <CategoryCardsGrid categories={categories} />
-        </div>
-      </div>
-    </main>
-  );
-}
