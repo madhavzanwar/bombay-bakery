@@ -116,7 +116,7 @@ export function generateProductSchema({
       //   shippingDestination: {
       //     "@type": "DefinedRegion",
       //     addressCountry: "IN",
-      //     addressRegion: "Tamil Nadu"
+      //     addressRegion: "Khamgaon and nearby"
       //   },
       //   deliveryTime: {
       //     "@type": "ShippingDeliveryTime",

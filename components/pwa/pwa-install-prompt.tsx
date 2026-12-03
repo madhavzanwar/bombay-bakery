@@ -108,7 +108,7 @@ export function PWAInstallPrompt() {
       <div className="rounded-lg border border-border bg-background p-4 shadow-lg">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <h3 className="font-semibold text-lg mb-2">Install Hzel Brown</h3>
+            <h3 className="font-semibold text-lg mb-2">Install New Bombay Bakery</h3>
             {isIOS ? (
               <div className="text-sm text-muted-foreground space-y-2">
                 <p>Install this app on your iPhone:</p>

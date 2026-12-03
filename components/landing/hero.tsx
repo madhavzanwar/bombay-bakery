@@ -70,7 +70,7 @@ export function Hero({ heroImages = [] }: HeroProps) {
             <p className="mt-8 text-pretty text-lg font-medium text-muted-foreground sm:max-w-md sm:text-xl/8 lg:max-w-none">
               Artisan dessert shop curating handcrafted brownies, brookies,
               cupcakes and cookies, freshly baked with love. Order now, delivery
-              across Tamil Nadu.
+              across Khamgaon and nearby.
             </p>
             <div className="mt-10 flex items-center gap-x-6">
               <Button asChild size="lg">

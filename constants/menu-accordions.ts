@@ -11,13 +11,13 @@ export interface MenuAccordionItem {
 
 /**
  * Shipping information accordion data
- * Tailored for Tamil Nadu baked goods delivery
+ * Tailored for Khamgaon and nearby baked goods delivery
  */
 export const SHIPPING_ACCORDION: MenuAccordionItem = {
   name: "Shipping",
   items: [
     "Free shipping on orders over ₹3,000",
-    "Standard delivery within 2-3 business days across Tamil Nadu",
+    "Standard delivery within 2-3 business days across Khamgaon and nearby",
     "Express delivery available for urgent orders",
     "Carefully packed in food-safe containers to maintain freshness",
   ],

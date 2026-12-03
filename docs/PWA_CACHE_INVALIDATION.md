@@ -1,6 +1,6 @@
 # PWA Cache Invalidation and Content Updates
 
-This document describes how the Hzel Brown PWA handles content updates and cache invalidation when the app is already installed.
+This document describes how the New Bombay Bakery PWA handles content updates and cache invalidation when the app is already installed.
 
 ## Overview
 
@@ -8,19 +8,19 @@ The PWA implements a multi-layered caching strategy with automatic update detect
 
 ## Caching Strategies
 
-### 1. Static Cache (`hzel-brown-static-${version}`)
+### 1. Static Cache (`new-bombay-bakery-static-${version}`)
 - **Strategy**: Cache-first with background updates (stale-while-revalidate)
 - **Contents**: Static assets like HTML pages, manifest, icons
 - **Update mechanism**: Automatic version-based cache invalidation
 - **Behavior**: Returns cached content immediately, fetches fresh content in background
 
-### 2. Dynamic Cache (`hzel-brown-dynamic-${version}`)
+### 2. Dynamic Cache (`new-bombay-bakery-dynamic-${version}`)
 - **Strategy**: Network-first with cache fallback
 - **Contents**: API responses, Sanity CMS content, dynamic data
 - **Max size**: 50 entries (oldest entries automatically pruned)
 - **Update mechanism**: Always fetches fresh data, falls back to cache if network fails
 
-### 3. Image Cache (`hzel-brown-images-${version}`)
+### 3. Image Cache (`new-bombay-bakery-images-${version}`)
 - **Strategy**: Cache-first
 - **Contents**: Product images, illustrations, assets
 - **Max size**: 60 entries (oldest entries automatically pruned)
@@ -58,7 +58,7 @@ Users see a friendly notification when updates are available:
 ┌─────────────────────────────────────┐
 │ 🔄 Update Available                 │
 │                                     │
-│ A new version of Hzel Brown is     │
+│ A new version of New Bombay Bakery is     │
 │ available with the latest content   │
 │ and improvements.                   │
 │                                     │

@@ -1,25 +1,6 @@
-import { Contact } from "@/components/contact/contact";
-import { sanityFetch } from "@/sanity/lib/sanity-fetch";
-import { SITE_CONFIG_QUERY } from "@/sanity/queries/site-config";
-import type { SITE_CONFIG_QUERYResult } from "@/types/cms";
 import type { Metadata } from "next";
-import { createCollectionTag } from "@/sanity/lib/cache-tags";
+import { Clock3, MapPin, MessageCircle, Phone } from "lucide-react";
+import { SITE } from "@/config/site";
+export const metadata: Metadata = { title: "Visit us", description: "Call, find or get directions to New Bombay Bakery in Khamgaon." };
+export default function ContactPage() { return <main className="section-pad container"><div className="max-w-2xl"><p className="eyebrow">Visit & order</p><h1 className="mt-4 display-title">Let’s make your next bakery run easy.</h1><p className="mt-5 leading-7 text-muted-foreground">Call to confirm current hours, stock, custom cake availability and delivery.</p></div><div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div className="grid gap-4"><a href={`tel:${SITE.phone}`} className="paper-card flex gap-4 p-5"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted"><Phone className="size-5 text-primary" /></span><span><strong className="block">Call the bakery</strong><span className="mt-1 block text-sm text-muted-foreground">{SITE.phoneDisplay}</span></span></a><a href={`https://wa.me/${SITE.whatsapp}`} className="paper-card flex gap-4 p-5"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted"><MessageCircle className="size-5 text-primary" /></span><span><strong className="block">Try WhatsApp</strong><span className="mt-1 block text-sm text-muted-foreground">Availability unverified; call if needed</span></span></a><a href={SITE.mapsUrl} className="paper-card flex gap-4 p-5"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted"><MapPin className="size-5 text-primary" /></span><span><strong className="block">Get directions</strong><span className="mt-1 block text-sm leading-6 text-muted-foreground">{SITE.address}</span></span></a><div className="paper-card flex gap-4 p-5"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted"><Clock3 className="size-5 text-primary" /></span><span><strong className="block">Opening hours</strong><span className="mt-1 block text-sm text-muted-foreground">{SITE.hours}</span></span></div><a href={SITE.zomatoUrl} className="inline-flex h-12 items-center justify-center rounded-xl border border-primary text-sm font-black text-primary">View Khamgaon listing on Zomato</a></div><iframe title="Map showing New Bombay Bakery in Khamgaon" src={SITE.mapsEmbed} className="min-h-[520px] w-full rounded-[2rem] border border-border" loading="lazy" /></div></main>; }
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Order fresh, home-baked brownies, brookies, cupcakes & cookies. Get in touch!",
-};
-
-export default async function ContactPage() {
-  const siteConfig = await sanityFetch<SITE_CONFIG_QUERYResult>({
-    query: SITE_CONFIG_QUERY,
-    tags: [createCollectionTag("siteConfig")],
-  });
-
-  return (
-    <main className="">
-      <Contact siteConfig={siteConfig} />
-    </main>
-  );
-}

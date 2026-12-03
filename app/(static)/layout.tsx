@@ -1,130 +1,19 @@
-import type { Metadata } from "next";
-import { Toaster } from "@/components/ui/sonner";
-import Navbar from "@/components/layouts/navbar";
-import Footer from "@/components/layouts/footer";
-import { FloatingCheckoutButton } from "@/components/cart/floating-checkout-button";
-import { ViewTransitionWrapper } from "@/components/layouts/view-transition-wrapper";
-import { Providers } from "@/providers/providers";
-import { CommandMenu } from "@/components/command-menu";
-import { sanityFetch } from "@/sanity/lib/sanity-fetch";
-import {
-  SITE_CONFIG_QUERY,
-  FOOTER_LEGAL_LINKS_QUERY,
-} from "@/sanity/queries/site-config";
-import {
-  SITE_CONFIG_QUERYResult,
-  FOOTER_LEGAL_LINKS_QUERYResult,
-} from "@/types/cms";
-import { urlFor } from "@/sanity/lib/image";
-import { createCollectionTag } from "@/sanity/lib/cache-tags";
-import { JsonLdScript } from "@/components/json-ld/json-ld-script";
-import { generateOrganizationSchema } from "@/lib/json-ld/organization";
-import { generateWebSiteSchema } from "@/lib/json-ld/website";
-import { SITE_CONFIG } from "@/config/site";
+import { Navbar } from "@/components/layouts/navbar";
+import { Footer } from "@/components/layouts/footer";
+import { SITE } from "@/config/site";
+import { MapPin, Phone } from "lucide-react";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const siteConfig = await sanityFetch<SITE_CONFIG_QUERYResult>({
-    query: SITE_CONFIG_QUERY,
-    tags: [createCollectionTag("siteConfig")],
-  });
-
-  const title = siteConfig?.title || "Hzel Brown";
-  const description =
-    siteConfig?.description ||
-    "Artisan dessert shop curating handcrafted brownies, brookies, cupcakes and cookies, freshly baked with love. Order now, delivery across Tamil Nadu.";
-
-  const ogImageUrl = siteConfig?.ogImage?.asset
-    ? urlFor(siteConfig.ogImage)
-        .width(1200)
-        .height(630)
-        .fit("crop")
-        .format("jpg")
-        .quality(85)
-        .url()
-    : undefined;
-  const twitterImageUrl = siteConfig?.twitterImage?.asset
-    ? urlFor(siteConfig.twitterImage)
-        .width(1200)
-        .height(600)
-        .fit("crop")
-        .format("jpg")
-        .quality(85)
-        .url()
-    : ogImageUrl;
-
-  return {
-    title: {
-      template: `%s | ${siteConfig?.title}`,
-      default: title,
-    },
-    description,
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      images: ogImageUrl
-        ? [
-            {
-              url: ogImageUrl,
-              alt: siteConfig?.ogImage?.alt || title,
-            },
-          ]
-        : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: twitterImageUrl ? [twitterImageUrl] : undefined,
-    },
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    name: SITE.name,
+    url: SITE.url,
+    telephone: SITE.phone,
+    address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postalCode, addressCountry: "IN" },
+    servesCuisine: ["Bakery", "Desserts"],
+    priceRange: "₹",
+    hasMenu: `${SITE.url}/menu`,
   };
-}
-
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const [siteConfig, legalLinks] = await Promise.all([
-    sanityFetch<SITE_CONFIG_QUERYResult>({
-      query: SITE_CONFIG_QUERY,
-      tags: [createCollectionTag("siteConfig")],
-    }),
-    sanityFetch<FOOTER_LEGAL_LINKS_QUERYResult>({
-      query: FOOTER_LEGAL_LINKS_QUERY,
-      tags: [createCollectionTag("siteConfig")],
-    }),
-  ]);
-
-  // Generate JSON-LD schemas
-  const baseUrl = SITE_CONFIG.URL;
-  const organizationSchema = siteConfig
-    ? generateOrganizationSchema({ siteConfig, baseUrl })
-    : null;
-  const websiteSchema = generateWebSiteSchema({
-    siteName: siteConfig?.title || "Hzel Brown",
-    siteDescription:
-      siteConfig?.description ||
-      "Artisan dessert shop curating handcrafted brownies, brookies, cupcakes and cookies, freshly baked with love.",
-    baseUrl,
-  });
-
-  return (
-    <>
-      {/* JSON-LD Structured Data */}
-      {organizationSchema && <JsonLdScript data={organizationSchema} />}
-      <JsonLdScript data={websiteSchema} />
-
-      <Providers>
-        <ViewTransitionWrapper>
-          <Navbar />
-          {children}
-          <Footer siteConfig={siteConfig} legalLinks={legalLinks} />
-          <Toaster richColors />
-          <FloatingCheckoutButton />
-        </ViewTransitionWrapper>
-        <CommandMenu />
-      </Providers>
-    </>
-  );
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /><Navbar />{children}<Footer /><div className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur md:hidden"><a href={`tel:${SITE.phone}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-black text-primary-foreground"><Phone className="size-4" />Call</a><a href={SITE.mapsUrl} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gold text-sm font-black text-maroon"><MapPin className="size-4" />Directions</a></div></>;
 }

@@ -1,18 +1,7 @@
-import BakingProcess from "@/components/about/baking-process";
-import { Categories } from "@/components/about/categories";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CakeSlice, Cookie, MapPin, Wheat } from "lucide-react";
+import { SITE } from "@/config/site";
+export const metadata: Metadata = { title: "Our bakery", description: "Learn about New Bombay Bakery, a local bakery serving Khamgaon." };
+export default function AboutPage() { const cards = [[CakeSlice,"Celebration cakes","Ready-made and personalised cakes for birthdays and milestones."],[Cookie,"Tea-time classics","Khari, toast, biscuits and familiar bakery favourites."],[Wheat,"Everyday breads","Bread, pav and buns for daily meals and snacks."] ] as const; return <main><section className="section-pad container grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"><div><p className="eyebrow">New Bombay Bakery · Khamgaon</p><h1 className="mt-4 display-title">A local stop for everyday treats and big celebrations.</h1><p className="mt-6 text-lg leading-8 text-muted-foreground">We keep this story grounded in what public Khamgaon listings support: a bakery on Nandura Road known for cakes and a broad range of baked goods. Founding details and ownership have not been published, so we leave the legends to the cakes.</p><Link href="/menu" className="mt-8 inline-flex h-12 items-center rounded-xl bg-primary px-6 text-sm font-black text-primary-foreground">Explore the menu</Link></div><div className="rounded-[2rem] bg-maroon p-8 text-cream sm:p-12"><MapPin className="size-8 text-gold" /><p className="mt-10 text-xs font-black uppercase tracking-[0.2em] text-gold">Find us</p><h2 className="mt-3 font-serif text-3xl font-bold">In the heart of Khamgaon</h2><p className="mt-4 leading-7 text-cream/70">{SITE.address}</p><a href={SITE.mapsUrl} className="mt-7 inline-flex font-bold text-gold hover:underline">Get directions</a></div></section><section className="section-pad border-y border-border bg-card"><div className="container"><div className="grid gap-6 md:grid-cols-3">{cards.map(([Icon,title,text]) => <article key={title} className="rounded-3xl border border-border bg-background p-7"><Icon className="size-7 text-primary" /><h2 className="mt-8 font-serif text-2xl font-bold">{title}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p></article>)}</div></div></section></main>; }
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "We use only the finest ingredients — rich chocolates and fresh butter — to create brownies that melt in your mouth. Whether you're treating yourself or sharing with loved ones, our brownies are made to bring joy to every occasion.",
-};
-
-export default function AboutPage() {
-  return (
-    <main>
-      <BakingProcess />
-      <Categories />
-    </main>
-  );
-}

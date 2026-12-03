@@ -91,7 +91,7 @@ export function generateOrganizationSchema({
   const schema: WithContext<Bakery> = {
     "@context": "https://schema.org",
     "@type": "Bakery",
-    name: siteConfig.title || "Hzel Brown",
+    name: siteConfig.title || "New Bombay Bakery",
     description:
       siteConfig.description ||
       "Artisan dessert shop curating handcrafted brownies, brookies, cupcakes and cookies, freshly baked with love.",
@@ -102,10 +102,10 @@ export function generateOrganizationSchema({
     ...(primaryTelephone && { telephone: primaryTelephone }),
     ...(contactPoint.length > 0 && { contactPoint }),
     ...(sameAs.length > 0 && { sameAs }),
-    // Service area - Tamil Nadu
+    // Service area - Khamgaon and nearby
     areaServed: {
       "@type": "State",
-      name: "Tamil Nadu",
+      name: "Khamgaon and nearby",
     },
     // Cuisine type
     servesCuisine: "Bakery",

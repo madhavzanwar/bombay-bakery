@@ -1,9 +1,9 @@
 // Cache version is dynamically injected during build from Vercel environment variables
 // This ensures each deployment has a unique cache version for automatic invalidation
 const CACHE_VERSION = '{{CACHE_VERSION}}';
-const STATIC_CACHE = `hzel-brown-static-${CACHE_VERSION}`;
-const DYNAMIC_CACHE = `hzel-brown-dynamic-${CACHE_VERSION}`;
-const IMAGE_CACHE = `hzel-brown-images-${CACHE_VERSION}`;
+const STATIC_CACHE = `new-bombay-bakery-static-${CACHE_VERSION}`;
+const DYNAMIC_CACHE = `new-bombay-bakery-dynamic-${CACHE_VERSION}`;
+const IMAGE_CACHE = `new-bombay-bakery-images-${CACHE_VERSION}`;
 
 // Resources to cache immediately on install
 const STATIC_ASSETS = [
@@ -55,7 +55,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           // Delete old cache versions
-          if (cacheName.startsWith('hzel-brown-') && 
+          if (cacheName.startsWith('new-bombay-bakery-') && 
               cacheName !== STATIC_CACHE && 
               cacheName !== DYNAMIC_CACHE &&
               cacheName !== IMAGE_CACHE) {
@@ -192,7 +192,7 @@ self.addEventListener('message', (event) => {
       caches.keys().then((cacheNames) => {
         return Promise.all(
           cacheNames.map((cacheName) => {
-            if (cacheName.startsWith('hzel-brown-')) {
+            if (cacheName.startsWith('new-bombay-bakery-')) {
               return caches.delete(cacheName);
             }
           })

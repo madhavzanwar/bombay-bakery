@@ -106,7 +106,7 @@ export function PWAUpdateNotification() {
               <h3 className="font-semibold text-lg">Update Available</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-3">
-              A new version of Hzel Brown is available with the latest content
+              A new version of New Bombay Bakery is available with the latest content
               and improvements.
             </p>
             <div className="flex gap-2">
