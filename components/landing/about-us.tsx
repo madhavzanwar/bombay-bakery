@@ -46,7 +46,7 @@ export function AboutUs() {
             </h2>
 
             <p className="text-xl font-normal leading-8 text-muted-foreground text-center xl:text-start">
-              Visit us in Khamgaon for celebration cakes, pastries, breads, biscuits and khari.
+              Visit us in Khamgaon for celebration cakes, pastries, biscuits and khari.
             </p>
 
             <div className="w-full">
