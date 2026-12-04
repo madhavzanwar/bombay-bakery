@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { urlFor } from "@/sanity/lib/image";
+import { bakeryMenuPhoto } from "@/config/bakery-photos";
 import type { ALL_CATEGORIES_QUERYResult } from "@/types/cms";
 
 type Category = NonNullable<ALL_CATEGORIES_QUERYResult>[number];
@@ -29,6 +30,7 @@ export function CategoryCard({
   animationDuration = 0.6,
   animationY = 20,
 }: CategoryCardProps) {
+  const fallbackPhoto = bakeryMenuPhoto(category.slug?.current);
   const imageUrl = category.thumbnail?.asset
     ? urlFor(category.thumbnail.asset)
         .format("webp")
@@ -36,7 +38,7 @@ export function CategoryCard({
         .width(600)
         .height(400)
         .url()
-    : null;
+    : fallbackPhoto?.src;
 
   const categorySlug = category.slug?.current;
 
@@ -58,7 +60,7 @@ export function CategoryCard({
             {imageUrl ? (
               <Image
                 src={imageUrl}
-                alt={category.thumbnail?.alt || category.title || ""}
+                alt={category.thumbnail?.asset ? category.thumbnail.alt || category.title || "" : fallbackPhoto?.alt || ""}
                 width={600}
                 height={400}
                 className="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
