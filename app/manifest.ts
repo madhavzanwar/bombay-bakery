@@ -1,4 +1,28 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/config/site";
-export default function manifest(): MetadataRoute.Manifest { return { name: `${SITE.name} · Khamgaon`, short_name: SITE.name, description: SITE.description, start_url: "/", display: "standalone", background_color: "#fff8eb", theme_color: "#741e25", icons: [{ src: "/icon-192x192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512x512.png", sizes: "512x512", type: "image/png" }] }; }
 
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "New Bombay Bakery - Khamgaon",
+    short_name: "New Bombay Bakery",
+    description:
+      "Celebration cakes, pastries and bakery favourites in Khamgaon, Maharashtra.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#f5f1e6", // Light theme background from globals.css
+    theme_color: "#a67c52", // Light theme primary from globals.css
+    icons: [
+      {
+        src: "/icon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+    ],
+  };
+}

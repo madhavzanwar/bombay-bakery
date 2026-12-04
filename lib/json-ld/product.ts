@@ -23,6 +23,7 @@ interface ProductSchemaProps {
  */
 export function generateProductSchema({
   item,
+  baseUrl,
   organizationName,
   imageUrl,
   productUrl,
@@ -115,7 +116,7 @@ export function generateProductSchema({
       //   shippingDestination: {
       //     "@type": "DefinedRegion",
       //     addressCountry: "IN",
-      //     addressRegion: "Khamgaon and nearby"
+      //     addressRegion: "Tamil Nadu"
       //   },
       //   deliveryTime: {
       //     "@type": "ShippingDeliveryTime",

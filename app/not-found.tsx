@@ -8,9 +8,19 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import Navbar from "@/components/layouts/navbar";
+import {
+  SITE_CONFIG_QUERY,
+  FOOTER_LEGAL_LINKS_QUERY,
+} from "@/sanity/queries/site-config";
+import {
+  SITE_CONFIG_QUERYResult,
+  FOOTER_LEGAL_LINKS_QUERYResult,
+} from "@/types/cms";
+import { sanityFetch } from "@/sanity/lib/sanity-fetch";
 import Footer from "@/components/layouts/footer";
 import { Metadata } from "next";
 import Link from "next/link";
+import { createCollectionTag } from "@/sanity/lib/cache-tags";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -20,7 +30,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function NotFoundPage() {
+export default async function NotFoundPage() {
+  const [siteConfig, legalLinks] = await Promise.all([
+    sanityFetch<SITE_CONFIG_QUERYResult>({
+      query: SITE_CONFIG_QUERY,
+      tags: [createCollectionTag("siteConfig")],
+    }),
+    sanityFetch<FOOTER_LEGAL_LINKS_QUERYResult>({
+      query: FOOTER_LEGAL_LINKS_QUERY,
+      tags: [createCollectionTag("siteConfig")],
+    }),
+  ]);
+
   return (
     <>
       <Navbar />
@@ -58,7 +79,7 @@ export default function NotFoundPage() {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer siteConfig={siteConfig} legalLinks={legalLinks} />
     </>
   );
 }

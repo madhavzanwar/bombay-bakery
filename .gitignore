@@ -34,10 +34,6 @@ yarn-error.log*
 .env*
 !.env.sample
 
-# Browser test output
-test-results/
-playwright-report/
-
 # vercel
 .vercel
 

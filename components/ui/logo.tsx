@@ -1,15 +1,42 @@
+import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+import type { Route } from "next";
 
-export function Logo({ className }: { className?: string; priority?: boolean; alt?: string; width?: number; height?: number }) {
+interface LogoProps {
+  className?: string;
+  imageClassName?: string;
+  href?: Route;
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  alt?: string;
+}
+
+export function Logo({
+  className,
+  imageClassName,
+  href = "/",
+  width = 165,
+  height = 165,
+  priority = false,
+  alt = "Logo",
+}: LogoProps) {
   return (
-    <Link href="/" className={cn("inline-flex items-center gap-3", className)} aria-label="New Bombay Bakery home">
-      <span className="grid size-11 place-items-center rounded-full bg-primary text-xs font-black tracking-[0.18em] text-primary-foreground shadow-sm">NBB</span>
-      <span className="leading-none">
-        <span className="block font-serif text-lg font-bold tracking-tight">New Bombay Bakery</span>
-        <span className="mt-1 block text-[0.7rem] font-bold uppercase tracking-[0.22em] text-muted-foreground">Khamgaon</span>
-      </span>
+    <Link
+      href={href}
+      className={cn("flex items-center aspect-square", className)}
+      prefetch={false}
+    >
+      <Image
+        src="/assets/logo-text.png"
+        alt={alt}
+        width={width}
+        height={height}
+        priority={priority}
+        className={cn("w-16 h-auto", imageClassName)}
+      />
     </Link>
   );
 }
-

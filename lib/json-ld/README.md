@@ -76,7 +76,7 @@ Tells search engines about your business - name, location, contact info, service
 - Physical address (validated - only included if populated)
 - Phone numbers & emails (contact points)
 - Social media profiles
-- Service area (Khamgaon and nearby)
+- Service area (Tamil Nadu)
 - Payment methods (Cash, Cards, UPI)
 - Price range indicator (₹₹)
 
@@ -157,7 +157,7 @@ offers: {
   price: "250.00",
   priceCurrency: "INR",
   availability: "https://schema.org/InStock",
-  seller: { "@type": "Organization", name: "New Bombay Bakery" }
+  seller: { "@type": "Organization", name: "Hzel Brown" }
 }
 ```
 
@@ -188,9 +188,9 @@ Marks up FAQ questions and answers for rich results in search.
 
 **Example rich result:**
 ```
-New Bombay Bakery - Bakery
+Hzel Brown - Bakery
 https://yourdomain.com
-▼ Do you deliver across Khamgaon and nearby?
+▼ Do you deliver across Tamil Nadu?
   Yes, we deliver fresh brownies...
 ▼ What allergens do your products contain?
   Our products may contain...

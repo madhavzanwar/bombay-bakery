@@ -9,10 +9,8 @@
     "build": "npm run generate:sw && next build",
     "start": "next start",
     "lint": "eslint",
-    "generate:types": "sanity typegen generate",
-    "generate:schema": "sanity schema extract",
-    "generate:sw": "node scripts/generate-sw.js",
-    "test:e2e": "playwright test"
+    "generate:types": "sanity schema extract && sanity typegen generate",
+    "generate:sw": "node scripts/generate-sw.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -39,6 +37,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
+    "groq-js": "1.20.0",
     "lucide-react": "^0.548.0",
     "motion": "^12.23.24",
     "next": "16.0.10",
@@ -59,8 +58,6 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.2",
     "@react-email/preview-server": "4.3.2",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",

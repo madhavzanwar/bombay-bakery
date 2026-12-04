@@ -24,10 +24,11 @@ type OrderSummaryProps = {
 };
 
 export function OrderSummary({ phoneNumber, shippingConfig }: OrderSummaryProps) {
-  const { totalCost, validateAndCheckout, items } = useCart();
+  const { totalCost, formatPrice, validateAndCheckout, items } = useCart();
 
   // Calculate free shipping eligibility
   const qualifiesForFreeShipping =
+    shippingConfig.freeShippingThreshold > 0 &&
     totalCost >= shippingConfig.freeShippingThreshold;
   const remainingForFreeShipping =
     shippingConfig.freeShippingThreshold - totalCost;
@@ -56,7 +57,7 @@ export function OrderSummary({ phoneNumber, shippingConfig }: OrderSummaryProps)
     }
 
     // Clean phone number - remove non-numeric characters except +
-    const cleanPhoneNumber = phoneNumber.replace(/[^\d+]/g, "");
+    const cleanPhoneNumber = phoneNumber.replace(/\D/g, "");
 
     // Build WhatsApp message
     let message = "Hi, I would like to place an order:\n\n";
@@ -186,7 +187,7 @@ export function OrderSummary({ phoneNumber, shippingConfig }: OrderSummaryProps)
         </Button>
 
         {/* Free Shipping Alert */}
-        <AnimatePresence mode="wait">
+        {shippingConfig.freeShippingThreshold > 0 && <AnimatePresence mode="wait">
           <motion.div
             key={qualifiesForFreeShipping ? "qualified" : "not-qualified"}
             initial={{ opacity: 0, y: -10 }}
@@ -218,7 +219,7 @@ export function OrderSummary({ phoneNumber, shippingConfig }: OrderSummaryProps)
               </AlertDescription>
             </Alert>
           </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>}
 
         {/* WhatsApp Checkout Alert */}
         <Alert className="mt-4">

@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChefHat, Users, ArrowRight } from "lucide-react";
+import { ChefHat, Users, ArrowRight, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MotionSection } from "@/components/ui/motion-section";
 import { AnimatedNumber } from "@/components/ui/animated-number";
+import { cn } from "@/lib/utils";
 
-const aboutStats = [
+type AboutStatItem = {
+  icon: LucideIcon;
+  number: string | number;
+  numberSuffix?: string;
+  label: string;
+  animateNumber: boolean;
+};
+
+const aboutStats: AboutStatItem[] = [
   {
     icon: ChefHat,
     number: "Handcrafted",
@@ -16,14 +25,11 @@ const aboutStats = [
   },
   {
     icon: Users,
-    number: 1000,
-    numberSuffix: "+",
-    label: "Happy Customers",
-    animateNumber: true,
+    number: "Khamgaon",
+    label: "Maharashtra",
+    animateNumber: false,
   },
-] as const;
-
-type AboutStatItem = (typeof aboutStats)[number];
+];
 
 export function AboutUs() {
   return (
@@ -36,15 +42,11 @@ export function AboutUs() {
             </p>
 
             <h2 className="font-serif text-4xl text-foreground font-bold text-center lg:text-start">
-              At Homemade Brownies, every batch is crafted with care and
-              attention
+              At New Bombay Bakery, every batch is crafted with care and attention
             </h2>
 
             <p className="text-xl font-normal leading-8 text-muted-foreground text-center xl:text-start">
-              We use only the finest ingredients — rich chocolates and fresh
-              butter — to create brownies that melt in your mouth. Whether
-              you're treating yourself or sharing with loved ones, our brownies
-              are made to bring joy to every occasion.
+              Visit us in Khamgaon for celebration cakes, pastries, breads, biscuits and khari.
             </p>
 
             <div className="w-full">
@@ -59,10 +61,7 @@ export function AboutUs() {
             <div className="border-t border-border pt-8 flex items-center gap-11 mt-8">
               {aboutStats.map((stat, index) => {
                 const IconComponent = stat.icon;
-                const statItem = stat as AboutStatItem & {
-                  numberSuffix?: string;
-                  animateNumber?: boolean;
-                };
+              const statItem = stat;
                 return (
                   <div key={index} className="flex flex-col gap-0.5">
                     <div className="text-xl font-semibold leading-8 text-foreground flex items-center gap-2">
@@ -70,18 +69,18 @@ export function AboutUs() {
                         className="h-5 w-5 text-primary"
                         strokeWidth={1.5}
                       />
-                      {statItem.animateNumber &&
-                      typeof statItem.number === "number" ? (
+                      {stat.animateNumber &&
+                      typeof stat.number === "number" ? (
                         <>
-                          <AnimatedNumber value={statItem.number} />
-                          {statItem.numberSuffix}
+                          <AnimatedNumber value={stat.number} />
+                          {stat.numberSuffix}
                         </>
                       ) : (
-                        String(statItem.number)
+                        String(stat.number)
                       )}
                     </div>
                     <h3 className="text-lg font-normal leading-8 text-muted-foreground">
-                      {statItem.label}
+                      {stat.label}
                     </h3>
                   </div>
                 );

@@ -8,6 +8,8 @@ import type { FilteredResponseQueryOptions, QueryParams } from "next-sanity";
 // import { draftMode } from 'next/headers';
 import { client } from "@/sanity/lib/client";
 import type { CacheTag } from "@/sanity/lib/cache-tags";
+import { hasSanityProject } from "@/sanity/env";
+import { fetchLocalBakery } from "./local-bakery";
 
 const DEFAULT_PARAMS = {} as QueryParams;
 const DEFAULT_TAGS = [] as CacheTag[];
@@ -28,6 +30,7 @@ export async function sanityFetch<QueryResponse>({
   tags?: CacheTag[];
   options?: FilteredResponseQueryOptions & NextFetchRequestConfig;
 }): Promise<QueryResponse> {
+  if (!hasSanityProject) return fetchLocalBakery<QueryResponse>(query, params);
   // const isDraftMode = (await draftMode()).isEnabled;
   // if (isDraftMode && !token) {
   //   throw new Error(

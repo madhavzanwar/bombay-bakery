@@ -50,8 +50,7 @@ export function Contact({ siteConfig }: ContactProps) {
       <div className="flex grow flex-col justify-center px-4 pb-18 md:items-center">
         <h1 className="font-bold text-4xl md:text-5xl">Contact Us</h1>
         <p className="mb-5 text-base text-muted-foreground">
-          Order fresh, home-baked brownies, brookies, cupcakes & cookies. Get in
-          touch!
+          Call New Bombay Bakery in Khamgaon for cake orders and bakery enquiries.
         </p>
       </div>
       <BorderSeparator />
@@ -82,18 +81,21 @@ export function Contact({ siteConfig }: ContactProps) {
             <Box
               description="Contact us for pick-up availability and directions."
               icon={MapPin}
-              title="Kitchen Address"
+              title="Bakery Address"
             >
-              <span className="font-medium font-mono text-sm tracking-wide">
+              <a
+                className="font-medium font-mono text-sm tracking-wide hover:underline"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressString)}`}
+              >
                 {addressString}
-              </span>
+              </a>
             </Box>
           )}
 
           {phoneNumbers.length > 0 && (
             <Box
               className="border-b-0 md:border-r-0"
-              description="Call us for orders or inquiries. Available Mon-Fri, 9am-5pm."
+              description="Call us for orders, enquiries and today’s opening hours."
               icon={Phone}
               title="Phone"
             >

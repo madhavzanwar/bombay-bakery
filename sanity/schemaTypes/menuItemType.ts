@@ -70,18 +70,6 @@ export const menuItemType = defineType({
       group: "details",
       validation: (Rule) => Rule.required().min(0),
     }),
-    defineField({ name: "unit", title: "Unit", type: "string", group: "details", description: "For example: 500 g, per piece or per pack" }),
-    defineField({
-      name: "variants", title: "Size / weight variants", type: "array", group: "details",
-      of: [{ type: "object", fields: [
-        defineField({ name: "label", title: "Label", type: "string", validation: (Rule) => Rule.required() }),
-        defineField({ name: "price", title: "Price", type: "number", validation: (Rule) => Rule.required().min(0) }),
-      ] }],
-    }),
-    defineField({ name: "isVeg", title: "Vegetarian", type: "boolean", group: "details", initialValue: true }),
-    defineField({ name: "isEggless", title: "Eggless", type: "boolean", group: "details", initialValue: false }),
-    defineField({ name: "isBestseller", title: "Bestseller", type: "boolean", group: "details", initialValue: false }),
-    defineField({ name: "verified", title: "Details verified by owner", type: "boolean", group: "details", initialValue: false }),
     defineField({
       name: "ingredients",
       title: "Ingredients",
@@ -168,7 +156,8 @@ export const menuItemType = defineType({
       group: "combo",
       hidden: ({ document }) => !document?.isCombo,
       description: "Special description for this combo item",
-      placeholder: "e.g., A celebration bundle with cake and pastries",
+      placeholder:
+        "e.g., Perfect blend of brownie and cookie in one delicious treat",
     }),
     defineField({
       name: "image",

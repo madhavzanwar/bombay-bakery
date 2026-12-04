@@ -1,6 +1,6 @@
-# Contributing to New Bombay Bakery
+# Contributing to Hzel Brown
 
-Thank you for your interest in contributing to New Bombay Bakery! We welcome contributions from the community to help improve this project.
+Thank you for your interest in contributing to Hzel Brown! We welcome contributions from the community to help improve this project.
 
 ## Table of Contents
 
@@ -22,12 +22,12 @@ By participating in this project, you agree to maintain a respectful and collabo
 1. **Fork the repository** to your GitHub account
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/new-bombay-bakery.git
-   cd new-bombay-bakery
+   git clone https://github.com/YOUR_USERNAME/hzel-brown.git
+   cd hzel-brown
    ```
 3. **Add the upstream repository**:
    ```bash
-   git remote add upstream https://github.com/madhavzanwar/new-bombay-bakery.git
+   git remote add upstream https://github.com/kunalkeshan/hzel-brown.git
    ```
 4. **Install dependencies**:
    ```bash
@@ -222,10 +222,10 @@ chore/update-dependencies
 If you have questions or need help:
 
 - Check the [README.md](README.md) for setup and usage instructions
-- Search existing [GitHub Issues](https://github.com/madhavzanwar/new-bombay-bakery/issues) for similar questions
+- Search existing [GitHub Issues](https://github.com/kunalkeshan/hzel-brown/issues) for similar questions
 - Open a new issue if your question hasn't been addressed
 - For other inquiries, contact the repository owner
 
 ---
 
-Thank you for contributing to New Bombay Bakery! Your efforts help make this project better for everyone.
+Thank you for contributing to Hzel Brown! Your efforts help make this project better for everyone.

@@ -1,4 +1,6 @@
 import { client } from "./client";
+import { hasSanityProject } from "@/sanity/env";
+import { fetchLocalBakery } from "./local-bakery";
 
 /**
  * Client-side fetch utility for Sanity queries
@@ -13,6 +15,7 @@ export async function clientFetch<T>(
 	query: string,
 	params: Record<string, unknown> = {}
 ): Promise<T> {
+	if (!hasSanityProject) return fetchLocalBakery<T>(query, params);
 	return client.fetch<T>(query, params, {
 		perspective: "published",
 		useCdn: true,

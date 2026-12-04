@@ -207,6 +207,7 @@ export function MenuFilters({
           onValueChange={handlePriceChange}
           min={minPrice}
           max={maxPrice}
+          disabled={minPrice === maxPrice}
           aria-label="Price range slider"
           className="w-full"
         />

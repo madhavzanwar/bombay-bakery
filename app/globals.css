@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fff8eb;
-  --foreground: #351314;
-  --card: #fffdf7;
-  --card-foreground: #351314;
-  --popover: #fffdf7;
-  --popover-foreground: #351314;
-  --primary: #741e25;
+  --background: #f5f1e6;
+  --foreground: #4a3f35;
+  --card: #fffcf5;
+  --card-foreground: #4a3f35;
+  --popover: #fffcf5;
+  --popover-foreground: #4a3f35;
+  --primary: #a67c52;
   --primary-foreground: #ffffff;
-  --secondary: #f2dfbb;
-  --secondary-foreground: #4e201c;
-  --muted: #f7ebd3;
-  --muted-foreground: #775e51;
-  --accent: #dda93a;
-  --accent-foreground: #351314;
+  --secondary: #e2d8c3;
+  --secondary-foreground: #5c4d3f;
+  --muted: #ece5d8;
+  --muted-foreground: #7d6b56;
+  --accent: #d4c8aa;
+  --accent-foreground: #4a3f35;
   --destructive: #b54a35;
   --destructive-foreground: #ffffff;
-  --border: #ead8bc;
-  --input: #ead8bc;
-  --ring: #741e25;
+  --border: #dbd0ba;
+  --input: #dbd0ba;
+  --ring: #a67c52;
   --chart-1: #a67c52;
   --chart-2: #8d6e4c;
   --chart-3: #735a3a;
@@ -36,10 +36,10 @@
   --sidebar-accent-foreground: #4a3f35;
   --sidebar-border: #dbd0ba;
   --sidebar-ring: #a67c52;
-  --font-sans: Georgia, "Times New Roman", serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Libre Baskerville, serif;
+  --font-serif: Lora, serif;
   --font-mono: IBM Plex Mono, monospace;
-  --radius: 0.8rem;
+  --radius: 0.25rem;
   --shadow-x: 2px;
   --shadow-y: 3px;
   --shadow-blur: 5px;
@@ -96,8 +96,8 @@
   --sidebar-accent-foreground: #ece5d8;
   --sidebar-border: #4a4039;
   --sidebar-ring: #c0a080;
-  --font-sans: Georgia, "Times New Roman", serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Libre Baskerville, serif;
+  --font-serif: Lora, serif;
   --font-mono: IBM Plex Mono, monospace;
   --radius: 0.25rem;
   --shadow-x: 2px;
@@ -122,9 +122,6 @@
 }
 
 @theme inline {
-  --color-maroon: #531419;
-  --color-gold: #dda93a;
-  --color-cream: #fff8eb;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -183,17 +180,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(circle at 15% 8%, rgb(221 169 58 / 0.12), transparent 28rem);
-    min-height: 100vh;
   }
-  ::selection { background: #dda93a; color: #351314; }
-}
-
-@layer components {
-  .eyebrow { @apply text-xs font-black uppercase tracking-[0.22em] text-primary; }
-  .display-title { @apply font-serif text-4xl font-bold tracking-[-0.035em] sm:text-5xl lg:text-6xl; }
-  .section-pad { @apply py-16 sm:py-20 lg:py-24; }
-  .paper-card { @apply rounded-[1.5rem] border border-border bg-card shadow-[0_18px_50px_rgba(83,20,25,0.07)]; }
 }
 
 @utility container {

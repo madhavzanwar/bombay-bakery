@@ -5,6 +5,7 @@ import type {
   CartItem,
   MenuItem,
   CheckoutValidationResult,
+  CartErrorType,
 } from "@/types/cart";
 
 export const useCartStore = create<CartState>()(
@@ -208,7 +209,7 @@ export const useCartStore = create<CartState>()(
       },
     }),
     {
-      name: "legacy-bakery-cart",
+      name: "new-bombay-bakery-cart", // Unique name for sessionStorage key
       storage: {
         getItem: (name) => {
           const str = sessionStorage.getItem(name);

@@ -10,6 +10,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { AnimatedNumber } from "@/components/ui/animated-number";
+import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/numbers";
 
 type StatsProps = {
@@ -24,20 +25,22 @@ export function Stats({
   const statsData = [
     {
       icon: Percent,
-      number: bulkDiscountPercentage,
+      number: bulkDiscountPercentage || "Bulk Enquiries",
       numberSuffix: "% Off",
-      label: "Bulk Order",
-      animateNumber: true,
+      label: bulkDiscountPercentage ? "Bulk Order" : "Call for availability",
+      animateNumber: bulkDiscountPercentage > 0,
     },
     {
       icon: Truck,
-      number: "Free Shipping",
-      label: `Over ${formatCurrency(freeShippingThreshold)}`,
+      number: freeShippingThreshold ? "Free Shipping" : "Local Delivery",
+      label: freeShippingThreshold
+        ? `Over ${formatCurrency(freeShippingThreshold)}`
+        : "Call to confirm",
       animateNumber: false,
     },
     {
       icon: Gift,
-      number: "Custom Boxes",
+      number: "Custom Cakes",
       label: "for Events",
       animateNumber: false,
     },
@@ -57,8 +60,7 @@ export function Stats({
               Sweet Deals & Premium Service
             </h2>
             <p className="text-xl font-normal leading-8 text-muted-foreground text-center xl:text-start">
-              From bulk discounts to custom packaging, we make every order
-              special with unbeatable offers and personalized service.
+              Ask the bakery about custom cakes, bulk orders and local delivery.
             </p>
           </div>
 

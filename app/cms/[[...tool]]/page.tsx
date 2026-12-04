@@ -9,11 +9,15 @@
 
 import { NextStudio } from 'next-sanity/studio'
 import config from '../../../sanity.config'
+import { hasSanityProject } from '@/sanity/env'
 
 export const dynamic = 'force-static'
 
 export { metadata, viewport } from 'next-sanity/studio'
 
 export default function StudioPage() {
+  if (!hasSanityProject) {
+    return <main className="container py-16">Set the bakery’s Sanity project ID and dataset to open the Studio.</main>
+  }
   return <NextStudio config={config} />
 }

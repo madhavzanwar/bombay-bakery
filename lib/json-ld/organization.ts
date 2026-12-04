@@ -94,7 +94,7 @@ export function generateOrganizationSchema({
     name: siteConfig.title || "New Bombay Bakery",
     description:
       siteConfig.description ||
-      "Artisan dessert shop curating handcrafted brownies, brookies, cupcakes and cookies, freshly baked with love.",
+      "Celebration cakes, pastries and bakery favourites in Khamgaon, Maharashtra.",
     url: baseUrl,
     logo: createAbsoluteUrl("/assets/logo-text.png", baseUrl),
     image: createAbsoluteUrl("/assets/logo.png", baseUrl),
@@ -102,10 +102,10 @@ export function generateOrganizationSchema({
     ...(primaryTelephone && { telephone: primaryTelephone }),
     ...(contactPoint.length > 0 && { contactPoint }),
     ...(sameAs.length > 0 && { sameAs }),
-    // Service area - Khamgaon and nearby
+    // Service area - Khamgaon, Maharashtra
     areaServed: {
       "@type": "State",
-      name: "Khamgaon and nearby",
+      name: "Khamgaon, Maharashtra",
     },
     // Cuisine type
     servesCuisine: "Bakery",

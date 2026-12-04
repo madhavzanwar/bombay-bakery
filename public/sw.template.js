@@ -55,7 +55,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           // Delete old cache versions
-          if (cacheName.startsWith('new-bombay-bakery-') && 
+          if (cacheName.startsWith('new-bombay-bakery-') &&
               cacheName !== STATIC_CACHE && 
               cacheName !== DYNAMIC_CACHE &&
               cacheName !== IMAGE_CACHE) {

@@ -24,7 +24,7 @@ const STATIC_PAGES: StaticPage[] = [
 	{
 		title: "About Us",
 		slug: "about",
-		description: "Learn more about New Bombay Bakery",
+		description: "Learn more about Hzel Brown",
 		icon: Info,
 	},
 	{

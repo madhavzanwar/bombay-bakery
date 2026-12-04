@@ -68,9 +68,7 @@ export function Hero({ heroImages = [] }: HeroProps) {
               Authentic flavors, crafted with love
             </h1>
             <p className="mt-8 text-pretty text-lg font-medium text-muted-foreground sm:max-w-md sm:text-xl/8 lg:max-w-none">
-              Artisan dessert shop curating handcrafted brownies, brookies,
-              cupcakes and cookies, freshly baked with love. Order now, delivery
-              across Khamgaon and nearby.
+              Celebration cakes, pastries and bakery favourites from New Bombay Bakery in Khamgaon, Maharashtra.
             </p>
             <div className="mt-10 flex items-center gap-x-6">
               <Button asChild size="lg">

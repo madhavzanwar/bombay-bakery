@@ -1,38 +1,47 @@
-import Link from "next/link";
-import { ArrowRight, CakeSlice, Clock3, MapPin, Phone, Sparkles } from "lucide-react";
-import { SITE } from "@/config/site";
-import { bestsellers, categories } from "@/data/menu";
-import { MenuCard } from "@/components/bakery/menu-card";
-import { ProductArt } from "@/components/bakery/product-art";
-import { CustomCakeForm } from "@/components/bakery/custom-cake-form";
+import { Hero } from "@/components/landing/hero";
+import { Stats } from "@/components/landing/stats";
+import { AboutUs } from "@/components/landing/about-us";
+import { Faqs } from "@/components/common/faqs";
+import { FeaturedMenuItems } from "@/components/menu/featured-menu-items";
+import { sanityFetch } from "@/sanity/lib/sanity-fetch";
+import { SITE_CONFIG_QUERY } from "@/sanity/queries/site-config";
+import type { SITE_CONFIG_QUERYResult } from "@/types/cms";
+import { FAQS_QUERY } from "@/sanity/queries/faqs";
+import type { FAQS_QUERYResult } from "@/types/cms";
+import { createCollectionTag } from "@/sanity/lib/cache-tags";
+import { JsonLdScript } from "@/components/json-ld/json-ld-script";
+import { generateFAQSchema } from "@/lib/json-ld/faq";
 
-const faqs = [
-  ["Can I order a personalised birthday cake?", "Yes. Share the flavour, weight, date and cake message through the enquiry form. The bakery will confirm design, availability and price."],
-  ["Are eggless cakes available?", "Eggless availability is not yet confirmed across the menu. Please call before ordering and mention your requirement clearly."],
-  ["Do you deliver in Khamgaon?", "Public listings mention delivery. Call the bakery to confirm your location, charge and delivery time."],
-  ["How early should I order?", "For custom work, enquire as early as possible. The bakery will confirm the required notice based on the design and date."],
-];
+export default async function Home() {
+  const siteConfig = await sanityFetch<SITE_CONFIG_QUERYResult>({
+    query: SITE_CONFIG_QUERY,
+    tags: [createCollectionTag("siteConfig")],
+  });
+  const faqs = await sanityFetch<FAQS_QUERYResult>({
+    query: FAQS_QUERY,
+    tags: [createCollectionTag("faqs")],
+  });
 
-export default function Home() {
+  // Generate FAQ schema
+  const faqSchema = generateFAQSchema({ faqs });
+
   return (
-    <main>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,#fff8eb_0%,#fff8eb_45%,#f2dfbb_100%)]" />
-        <div className="container relative grid min-h-[690px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="max-w-2xl"><p className="eyebrow">Khamgaon · Maharashtra</p><h1 className="mt-5 font-serif text-5xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">Fresh bakery favourites. <span className="text-primary">Made for your moments.</span></h1><p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">From everyday khari and breads to birthday cakes made for the occasion—discover the familiar flavours Khamgaon comes back for.</p><div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link href="/menu" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-black text-primary-foreground">Explore the menu <ArrowRight className="size-4" /></Link><a href={`tel:${SITE.phone}`} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 text-sm font-black"><Phone className="size-4" />Call {SITE.phoneDisplay}</a></div><div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-wider text-muted-foreground"><span className="flex items-center gap-2"><CakeSlice className="size-4 text-primary" />Custom cakes</span><span className="flex items-center gap-2"><Sparkles className="size-4 text-primary" />Local favourites</span></div></div>
-          <div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-6 rotate-3 rounded-[3rem] border border-primary/15" /><div className="relative overflow-hidden rounded-[2.5rem] border-8 border-card shadow-[0_30px_90px_rgba(83,20,25,0.18)]"><ProductArt name="Celebration Cake" category="New Bombay Bakery" className="aspect-[5/6] sm:aspect-square" /></div><div className="absolute -bottom-5 -left-4 rounded-2xl bg-maroon px-5 py-4 text-cream shadow-xl"><p className="text-[0.65rem] font-black uppercase tracking-[0.2em] text-gold">Made to order</p><p className="mt-1 font-serif text-lg font-bold">Cakes for every celebration</p></div></div>
-        </div>
-      </section>
+    <>
+      {/* JSON-LD for FAQs */}
+      {faqSchema && <JsonLdScript data={faqSchema} />}
 
-      <section className="section-pad container"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow">Start here</p><h2 className="mt-3 display-title">Find your favourite</h2></div><Link href="/menu/categories" className="font-bold text-primary hover:underline">See all categories</Link></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{categories.map((category, index) => { const Icon = [CakeSlice, Sparkles, Clock3, MapPin, CakeSlice][index]; return <Link key={category.slug} href={`/menu/${category.slug}`} className="group rounded-3xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg"><Icon className="size-7 text-primary" /><h3 className="mt-8 font-serif text-xl font-bold group-hover:text-primary">{category.name}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{category.items.length} choices</p></Link>; })}</div></section>
-
-      <section className="bg-maroon/[0.035]"><div className="section-pad container"><div className="max-w-2xl"><p className="eyebrow">Popular picks</p><h2 className="mt-3 display-title">Khamgaon’s bakery classics</h2><p className="mt-5 text-muted-foreground">Public listings mention cakes, breads, cookies, cream rolls, toast and jeera khari. Prices marked “on request” await owner confirmation.</p></div><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{bestsellers.map((item) => <MenuCard key={item.slug} item={item} />)}</div><div className="mt-10 text-center"><Link href="/menu" className="inline-flex h-12 items-center gap-2 rounded-xl border border-primary px-6 text-sm font-black text-primary">Browse full menu <ArrowRight className="size-4" /></Link></div></div></section>
-
-      <section className="section-pad container"><div className="overflow-hidden rounded-[2rem] bg-maroon text-cream shadow-[0_30px_80px_rgba(83,20,25,0.2)]"><div className="grid gap-12 p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:p-14"><div><p className="text-xs font-black uppercase tracking-[0.22em] text-gold">Your cake, your way</p><h2 className="mt-4 font-serif text-4xl font-bold tracking-tight">Planning a celebration?</h2><p className="mt-5 leading-7 text-cream/70">Tell us the flavour, size, date and message. We’ll open a ready-to-send WhatsApp enquiry for the bakery to confirm.</p></div><CustomCakeForm /></div></div></section>
-
-      <section className="section-pad border-y border-border bg-card"><div className="container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]"><div><p className="eyebrow">Visit us</p><h2 className="mt-3 display-title">Your neighbourhood bakery</h2><div className="mt-8 grid gap-5 text-sm"><a href={SITE.mapsUrl} className="flex gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted"><MapPin className="size-5 text-primary" /></span><span><strong className="block text-foreground">Find us in Khamgaon</strong><span className="mt-1 block leading-6 text-muted-foreground">{SITE.address}</span></span></a><a href={`tel:${SITE.phone}`} className="flex gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted"><Phone className="size-5 text-primary" /></span><span><strong className="block text-foreground">Call the bakery</strong><span className="mt-1 block text-muted-foreground">{SITE.phoneDisplay}</span></span></a><div className="flex gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted"><Clock3 className="size-5 text-primary" /></span><span><strong className="block text-foreground">Opening hours</strong><span className="mt-1 block text-muted-foreground">{SITE.hours}</span></span></div></div></div><iframe title="Map showing New Bombay Bakery in Khamgaon" src={SITE.mapsEmbed} className="min-h-[390px] w-full rounded-[1.5rem] border border-border" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></section>
-
-      <section className="section-pad container"><div className="mx-auto max-w-3xl text-center"><p className="eyebrow">Good to know</p><h2 className="mt-3 display-title">Before you order</h2></div><div className="mx-auto mt-10 grid max-w-3xl gap-3">{faqs.map(([question, answer]) => <details key={question} className="group rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer list-none pr-8 font-serif text-lg font-bold">{question}</summary><p className="mt-4 border-t border-border pt-4 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div></section>
-    </main>
+      <main>
+        <Hero heroImages={siteConfig?.heroImages || []} />
+        <FeaturedMenuItems
+          featuredMenuItems={siteConfig?.featuredMenuItems || []}
+        />
+        <Stats
+          freeShippingThreshold={siteConfig?.freeShippingThreshold ?? 3000}
+          bulkDiscountPercentage={siteConfig?.bulkDiscountPercentage ?? 15}
+        />
+        <AboutUs />
+        <Faqs faqs={faqs} />
+      </main>
+    </>
   );
 }
