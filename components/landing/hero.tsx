@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MotionSection } from "@/components/ui/motion-section";
 import { urlFor } from "@/sanity/lib/image";
 import { cn } from "@/lib/utils";
+import { bakeryHeroPhotos } from "@/config/bakery-photos";
 import type { SITE_CONFIG_QUERYResult } from "@/types/cms";
 
 interface HeroProps {
@@ -12,7 +13,7 @@ interface HeroProps {
 
 export function Hero({ heroImages = [] }: HeroProps) {
   // Transform CMS images to include column assignments
-  const processedImages = (heroImages || [])
+  const cmsImages = (heroImages || [])
     .map((image, index) => {
       return {
         src: image?.asset
@@ -27,6 +28,7 @@ export function Hero({ heroImages = [] }: HeroProps) {
       };
     })
     .filter((image) => image.src); // Filter out images without valid assets
+  const processedImages = cmsImages.length ? cmsImages : bakeryHeroPhotos;
   return (
     <MotionSection>
       {/* Decorative SVG Background */}

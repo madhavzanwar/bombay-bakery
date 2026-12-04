@@ -150,18 +150,6 @@ export default function Footer({ siteConfig, legalLinks }: FooterProps) {
           <p className="text-center md:text-left font-light text-muted-foreground text-sm">
             &copy; New Bombay Bakery, All rights reserved
           </p>
-          <p className="text-center md:text-right font-light text-muted-foreground text-sm">
-            built by{" "}
-            <a
-              href="https://kunalkeshan.dev"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:underline font-semibold"
-              style={{ color: "#1c92ff" }}
-            >
-              Kunal Keshan
-            </a>
-          </p>
         </div>
       </div>
     </footer>

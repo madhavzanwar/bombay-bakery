@@ -1,26 +1,30 @@
 import { evaluate, parse } from "groq-js";
+import menu from "@/research/menu.json";
 
-const categoryId = "celebration-cakes";
 const phone = "+919850300280";
 const reference = (_ref: string) => ({ _type: "reference", _ref });
 const slug = (current: string) => ({ _type: "slug", current });
 
-// Public Khamgaon menu: https://magicpin.in/Khamgaon/Khamgaon/Restaurant/New-Bombay-Bakery/store/400082
-const cakes = ["Strawberry", "Mango", "Pineapple", "Blueberry", "Black Forest"].map(
-  (flavour) => {
-    const itemSlug = `${flavour.toLowerCase().replaceAll(" ", "-")}-cake`;
-    return {
+const categories = menu.categories.map((category) => ({
+  _type: "menuCategory",
+  _id: category.slug,
+  title: category.name,
+  slug: slug(category.slug),
+  description: category.description,
+}));
+
+const items = menu.categories.flatMap((category) =>
+  category.items.map((item) => ({
       _type: "menuItem",
-      _id: itemSlug,
-      name: `${flavour} Cake (500 g)`,
-      slug: slug(itemSlug),
-      description: `A 500 g ${flavour.toLowerCase()} cake. Call the bakery to confirm availability and today's price.`,
-      price: 320,
+      _id: item.slug,
+      name: item.unit === "500 g" ? `${item.name} (500 g)` : item.name,
+      slug: slug(item.slug),
+      description: item.unit === "500 g" ? `${item.description} Call to enquire about 1 kg cakes.` : item.description,
+      price: item.price > 0 ? item.price : null,
       isAvailable: true,
       isCombo: false,
-      categories: [reference(categoryId)],
-    };
-  }
+      categories: [reference(category.slug)],
+  }))
 );
 
 const dataset = [
@@ -38,25 +42,19 @@ const dataset = [
       country: "India",
     },
     enableMenuPageGridView: true,
-    featuredMenuItems: cakes.map(({ _id }) => reference(_id)),
-    menuCategories: [reference(categoryId)],
+    featuredMenuItems: items.filter(({ price }) => price !== null).map(({ _id }) => reference(_id)),
+    menuCategories: categories.map(({ _id }) => reference(_id)),
     freeShippingThreshold: 0,
     shippingCost: 0,
     bulkDiscountPercentage: 0,
   },
-  {
-    _id: categoryId,
-    _type: "menuCategory",
-    title: "Celebration Cakes",
-    slug: slug(categoryId),
-    description: "500 g cakes for birthdays and celebrations.",
-  },
-  ...cakes,
+  ...categories,
+  ...items,
   {
     _id: "faqs",
     _type: "faqs",
     faqItems: [
-      { _key: "menu", question: "What else is available?", answer: "Call for today's selection of pastries, breads, biscuits, toast, khari and cream rolls." },
+      { _key: "menu", question: "What else is available?", answer: "Call for today's selection of pastries, biscuits, khari and cream rolls." },
       { _key: "custom", question: "Can I order a custom cake?", answer: "Call +91 98503 00280 to discuss the flavour, size, design and pickup date." },
       { _key: "hours", question: "When can I visit?", answer: "Call to confirm today's hours before visiting Nandura Road, Khamgaon." },
     ],

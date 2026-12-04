@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Plus, Minus, ShoppingCart, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useCart } from "@/hooks/use-cart";
@@ -46,6 +47,10 @@ export function MenuItemDisplayActions({ item }: MenuItemDisplayActionsProps) {
   const handleCheckout = () => {
     router.push("/cart");
   };
+
+  if (!isInCart && item.isAvailable && (!item.price || item.price <= 0)) {
+    return <Button asChild size="lg"><Link href="/contact">Ask for price</Link></Button>;
+  }
 
   return (
     <>

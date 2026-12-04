@@ -4,8 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { urlFor } from "@/sanity/lib/image";
+import { bakeryMenuPhoto } from "@/config/bakery-photos";
 import { cn } from "@/lib/utils";
-import { formatCurrency } from "@/lib/numbers";
+import { formatMenuPrice } from "@/lib/numbers";
 import { Badge } from "@/components/ui/badge";
 import { MenuItemCardActions } from "@/components/menu/menu-item-card-actions";
 import type {
@@ -30,6 +31,7 @@ export function MenuItemCard({
   className,
   index = 0,
 }: MenuItemCardProps) {
+  const fallbackPhoto = bakeryMenuPhoto(item.categories?.[0]?.slug?.current, item.slug?.current);
   const imageUrl = item.image?.asset
     ? urlFor(item.image.asset)
         .format("webp")
@@ -37,7 +39,7 @@ export function MenuItemCard({
         .width(400)
         .height(400)
         .url()
-    : null;
+    : fallbackPhoto?.src;
 
   const primaryCategory = item.categories?.[0];
   const itemSlug = item.slug?.current;
@@ -65,7 +67,7 @@ export function MenuItemCard({
           {imageUrl ? (
             <Image
               src={imageUrl}
-              alt={item.image?.alt || item.name || ""}
+              alt={item.image?.asset ? item.image.alt || item.name || "" : fallbackPhoto?.alt || ""}
               width={400}
               height={400}
               className="w-full h-auto object-cover transition-all duration-500 group-hover:scale-[1.02]"
@@ -102,7 +104,7 @@ export function MenuItemCard({
           </Link>
           <div className="mt-auto flex flex-col gap-2">
             <p className="font-semibold text-base leading-6 text-primary">
-              {formatCurrency(item.price || 0)}
+              {formatMenuPrice(item.price)}
             </p>
             {!item.isAvailable && (
               <p className="font-medium text-sm text-red-500">

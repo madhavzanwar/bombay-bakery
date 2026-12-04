@@ -164,17 +164,14 @@ export function useMenuFilters({
       }
 
       // Price filter
-      if (
-        !item.price ||
-        item.price < filters.minPrice ||
-        item.price > filters.maxPrice
-      ) {
+      const hasPriceFilter = filters.minPrice !== defaultMinPrice || filters.maxPrice !== defaultMaxPrice;
+      if (hasPriceFilter && (!item.price || item.price < filters.minPrice || item.price > filters.maxPrice)) {
         return false;
       }
 
       return true;
     });
-  }, [menuItems, filters.search, filters.categories, filters.allergens, filters.minPrice, filters.maxPrice, getCategoryIdsFromSlugs]);
+  }, [menuItems, filters.search, filters.categories, filters.allergens, filters.minPrice, filters.maxPrice, defaultMinPrice, defaultMaxPrice, getCategoryIdsFromSlugs]);
 
   // Reset to page 1 when filters change (but not when page changes)
   useEffect(() => {

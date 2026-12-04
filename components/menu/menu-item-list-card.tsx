@@ -4,8 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { urlFor } from "@/sanity/lib/image";
+import { bakeryMenuPhoto } from "@/config/bakery-photos";
 import { cn } from "@/lib/utils";
-import { formatCurrency } from "@/lib/numbers";
+import { formatMenuPrice } from "@/lib/numbers";
 import { MenuItemCardActions } from "@/components/menu/menu-item-card-actions";
 import type {
   ALL_MENU_ITEMS_QUERYResult,
@@ -29,6 +30,7 @@ export function MenuItemListCard({
   className,
   index = 0,
 }: MenuItemListCardProps) {
+  const fallbackPhoto = bakeryMenuPhoto(item.categories?.[0]?.slug?.current, item.slug?.current);
   const imageUrl = item.image?.asset
     ? urlFor(item.image.asset)
         .format("webp")
@@ -36,7 +38,7 @@ export function MenuItemListCard({
         .width(160)
         .height(160)
         .url()
-    : null;
+    : fallbackPhoto?.src;
 
   const primaryCategory = item.categories?.[0];
   const itemSlug = item.slug?.current;
@@ -65,7 +67,7 @@ export function MenuItemListCard({
             {imageUrl ? (
               <Image
                 src={imageUrl}
-                alt={item.image?.alt || item.name || ""}
+                alt={item.image?.asset ? item.image.alt || item.name || "" : fallbackPhoto?.alt || ""}
                 width={160}
                 height={160}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -101,7 +103,7 @@ export function MenuItemListCard({
               </Link>
               {/* Price - Mobile only (shown next to name) */}
               <p className="font-semibold text-base text-primary flex-shrink-0 md:hidden">
-                {formatCurrency(item.price || 0)}
+                {formatMenuPrice(item.price)}
               </p>
             </div>
 
@@ -128,7 +130,7 @@ export function MenuItemListCard({
           <div className="flex items-center md:items-end md:flex-col gap-3 md:gap-2 justify-between md:justify-start flex-shrink-0 md:min-w-[140px]">
             {/* Price - Desktop only */}
             <p className="font-bold text-lg md:text-xl text-primary hidden md:block">
-              {formatCurrency(item.price || 0)}
+              {formatMenuPrice(item.price)}
             </p>
 
             {/* Actions */}

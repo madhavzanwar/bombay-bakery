@@ -31,6 +31,10 @@ export function Contact({ siteConfig }: ContactProps) {
   };
 
   const addressString = formatAddress();
+  const mapQuery = encodeURIComponent(
+    `${siteConfig?.title || "New Bombay Bakery"}, ${addressString}`
+  );
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   // Map social links
   const socialLinks = socialMedia
@@ -85,7 +89,7 @@ export function Contact({ siteConfig }: ContactProps) {
             >
               <a
                 className="font-medium font-mono text-sm tracking-wide hover:underline"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressString)}`}
+                href={mapsUrl}
               >
                 {addressString}
               </a>
@@ -124,6 +128,25 @@ export function Contact({ siteConfig }: ContactProps) {
       )}
 
       <BorderSeparator />
+
+      {addressString && (
+        <section className="space-y-4 px-4 py-10" aria-labelledby="bakery-map">
+          <h2 id="bakery-map" className="font-heading text-2xl font-semibold">
+            Find us in Khamgaon
+          </h2>
+          <iframe
+            title="New Bombay Bakery, Khamgaon on Google Maps"
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            className="h-80 w-full rounded-lg border"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+            Open in Google Maps
+          </a>
+        </section>
+      )}
 
       {socialLinks.length > 0 && (
         <div className="z-1 flex h-full flex-col items-center justify-center gap-4 pt-24">
