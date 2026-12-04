@@ -19,3 +19,7 @@ export function formatCurrency(price: number): string {
     currency: "INR",
   }).format(price);
 }
+
+export function formatMenuPrice(price: number | null | undefined): string {
+  return price && price > 0 ? formatCurrency(price) : "Price on request";
+}
