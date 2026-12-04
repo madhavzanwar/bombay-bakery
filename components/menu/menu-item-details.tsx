@@ -12,7 +12,7 @@ import {
   HoverCardTrigger,
   HoverCardContent,
 } from "@/components/ui/hover-card";
-import { formatCurrency } from "@/lib/numbers";
+import { formatCurrency, formatMenuPrice } from "@/lib/numbers";
 import { COMMON_MENU_ACCORDIONS } from "@/constants/menu-accordions";
 import { getAllergenIcon } from "@/constants/allergen-icons";
 import { urlFor } from "@/sanity/lib/image";
@@ -72,7 +72,7 @@ export function MenuItemDetails({ item }: MenuItemDetailsProps) {
       <div className="mt-3">
         <h2 className="sr-only">Product information</h2>
         <p className="text-3xl tracking-tight text-foreground">
-          {formatCurrency(item.price || 0)}
+          {formatMenuPrice(item.price)}
         </p>
       </div>
 

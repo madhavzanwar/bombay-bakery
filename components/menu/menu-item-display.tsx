@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import { bakeryMenuPhoto } from "@/config/bakery-photos";
 import { Badge } from "@/components/ui/badge";
 import type { MENU_ITEM_BY_SLUGS_QUERYResult } from "@/types/cms";
 
@@ -10,6 +11,7 @@ interface MenuItemDisplayProps {
 }
 
 export function MenuItemDisplay({ item }: MenuItemDisplayProps) {
+  const fallbackPhoto = bakeryMenuPhoto(item.categories?.[0]?.slug?.current, item.slug?.current);
   const imageUrl = item.image?.asset
     ? urlFor(item.image.asset)
         .format("webp")
@@ -17,7 +19,7 @@ export function MenuItemDisplay({ item }: MenuItemDisplayProps) {
         .width(800)
         .height(800)
         .url()
-    : null;
+    : fallbackPhoto?.src;
 
   const primaryCategory = item.categories?.[0];
   const itemSlug = item.slug?.current;
@@ -29,7 +31,7 @@ export function MenuItemDisplay({ item }: MenuItemDisplayProps) {
         {imageUrl && (
           <Image
             src={imageUrl}
-            alt={item.image?.alt || item.name || ""}
+            alt={item.image?.asset ? item.image.alt || item.name || "" : fallbackPhoto?.alt || ""}
             width={800}
             height={800}
             className="h-full w-full object-cover"

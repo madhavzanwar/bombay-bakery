@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Plus, Minus, ShoppingCart, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useCart } from "@/hooks/use-cart";
@@ -53,6 +54,10 @@ export function MenuItemCardActions({ item }: MenuItemCardActionsProps) {
   const handleRemove = () => {
     removeItem(item._id);
   };
+
+  if (!isInCart && item.isAvailable && (!item.price || item.price <= 0)) {
+    return <Button asChild size="sm" className="w-full"><Link href="/contact">Ask for price</Link></Button>;
+  }
 
   return (
     <AnimatePresence mode="wait">
