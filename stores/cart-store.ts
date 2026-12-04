@@ -5,7 +5,6 @@ import type {
   CartItem,
   MenuItem,
   CheckoutValidationResult,
-  CartErrorType,
 } from "@/types/cart";
 
 export const useCartStore = create<CartState>()(

@@ -10,7 +10,6 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { AnimatedNumber } from "@/components/ui/animated-number";
-import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/numbers";
 
 type StatsProps = {

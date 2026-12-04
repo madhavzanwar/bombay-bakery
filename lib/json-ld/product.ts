@@ -23,7 +23,6 @@ interface ProductSchemaProps {
  */
 export function generateProductSchema({
   item,
-  baseUrl,
   organizationName,
   imageUrl,
   productUrl,

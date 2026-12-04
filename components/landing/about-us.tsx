@@ -6,7 +6,6 @@ import { ChefHat, Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MotionSection } from "@/components/ui/motion-section";
 import { AnimatedNumber } from "@/components/ui/animated-number";
-import { cn } from "@/lib/utils";
 
 const aboutStats = [
   {

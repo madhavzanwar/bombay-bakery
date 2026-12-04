@@ -36,8 +36,8 @@
   --sidebar-accent-foreground: #4a3f35;
   --sidebar-border: #dbd0ba;
   --sidebar-ring: #a67c52;
-  --font-sans: Libre Baskerville, serif;
-  --font-serif: Lora, serif;
+  --font-sans: Georgia, "Times New Roman", serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: IBM Plex Mono, monospace;
   --radius: 0.8rem;
   --shadow-x: 2px;
@@ -96,8 +96,8 @@
   --sidebar-accent-foreground: #ece5d8;
   --sidebar-border: #4a4039;
   --sidebar-ring: #c0a080;
-  --font-sans: Libre Baskerville, serif;
-  --font-serif: Lora, serif;
+  --font-sans: Georgia, "Times New Roman", serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: IBM Plex Mono, monospace;
   --radius: 0.25rem;
   --shadow-x: 2px;

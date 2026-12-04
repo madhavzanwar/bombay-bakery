@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string; priority?: boolean; alt?: string }) {
+export function Logo({ className }: { className?: string; priority?: boolean; alt?: string; width?: number; height?: number }) {
   return (
     <Link href="/" className={cn("inline-flex items-center gap-3", className)} aria-label="New Bombay Bakery home">
       <span className="grid size-11 place-items-center rounded-full bg-primary text-xs font-black tracking-[0.18em] text-primary-foreground shadow-sm">NBB</span>

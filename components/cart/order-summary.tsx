@@ -24,7 +24,7 @@ type OrderSummaryProps = {
 };
 
 export function OrderSummary({ phoneNumber, shippingConfig }: OrderSummaryProps) {
-  const { totalCost, formatPrice, validateAndCheckout, items } = useCart();
+  const { totalCost, validateAndCheckout, items } = useCart();
 
   // Calculate free shipping eligibility
   const qualifiesForFreeShipping =

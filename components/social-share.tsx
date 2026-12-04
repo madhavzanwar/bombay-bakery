@@ -26,7 +26,6 @@ interface SocialShareProps {
 export function SocialShare({
   url,
   title = "",
-  description = "",
   className,
 }: SocialShareProps) {
   const [copied, setCopied] = useState<boolean>(false);

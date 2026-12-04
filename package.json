@@ -9,8 +9,10 @@
     "build": "npm run generate:sw && next build",
     "start": "next start",
     "lint": "eslint",
-    "generate:types": "sanity schema extract && sanity typegen generate",
-    "generate:sw": "node scripts/generate-sw.js"
+    "generate:types": "sanity typegen generate",
+    "generate:schema": "sanity schema extract",
+    "generate:sw": "node scripts/generate-sw.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -57,6 +59,8 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
     "@react-email/preview-server": "4.3.2",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
